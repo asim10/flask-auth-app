@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>Login</title>
+</head>
+<body>
+    <div class="container">
+        <h2>Join Us</h2>
+        <form method="POST">
+            <div class="form-group">
+                <input type="text" name="first_name" placeholder="First Name" required>
+            </div>
+            <div class="form-group">
+                <input type="text" name="last_name" placeholder="Last Name" required>
+            </div>
+            <div class="form-group">
+                <input type="text" name="username" id="username" placeholder="Username" required>
+                <div id="user-error" class="error-msg"></div>
+            </div>
+            <div class="form-group">
+                <input type="email" name="email" placeholder="Email Address" required>
+            </div>
+            <div class="form-group">
+                <input type="text" id="eid" name="eid" placeholder="Employee ID (EID)" required>
+                <div id="eid-error" class="error-msg"></div>
+            </div>
+            <div class="form-group">
+                <input type="password" id="password" name="password" placeholder="Password" required>
+                <ul class="validation-list">
+                    <li id="req-length" class="validation-item invalid">● 14+ Characters</li>
+                    <li id="req-upper" class="validation-item invalid">● One Uppercase</li>
+                    <li id="req-lower" class="validation-item invalid">● One Lowercase</li>
+                    <li id="req-number" class="validation-item invalid">● One Number</li>
+                    <li id="req-special" class="validation-item invalid">● One Special (@$!%*?&)</li>
+                </ul>
+            </div>
+            <button type="submit" id="submitBtn" disabled>Create Account</button>
+        </form>
+        <p style="text-align:center; font-size:0.9rem; color:#64748b;">
+            Already have an account? <a href="/login" style="color:var(--primary);">Login</a>
+        </p>
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

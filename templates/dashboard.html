@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>Dashboard</title>
+</head>
+<body>
+    <div class="container">
+        <h2>Welcome, {{ user.first_name }}!</h2>
+        <p>You are successfully logged in as <strong>{{ user.username }}</strong>.</p>
+        <p>EID: {{ user.eid }}</p>
+        <hr>
+        <a href="/logout">
+            <button style="background-color: #dc3545;">Logout</button>
+        </a>
+    </div>
+
+    <script>
+        // Simple script to clear browser cache for this page
+        // Ensuring user can't "back-button" into a session view
+        window.onpageshow = function(event) {
+            if (event.persisted || (window.performance && window.performance.navigation.type === 2)) {
+                window.location.reload();
+            } else {
+            // Only show the content if we aren't being redirected
+            document.getElementById('dashboard-content').style.display = 'block';
+            }
+        };
+        window.onload = function () {
+            if (window.performance && window.performance.navigation.type === 2) {
+                window.location.reload();
+            }
+        }
+    </script>
+</body>
+</html>
